@@ -16,14 +16,14 @@
 :root{
   --bg:#f6f3ee; --card:#ffffff; --ink:#23211d; --sub:#7b766c; --line:#e7e2d9;
   --accent:#2f7d5b; --accent-ink:#ffffff; --accent-soft:#e3f1ea;
-  --warn:#c2571a; --warn-soft:#fbeadd; --chip:#efebe3;
+  --warn:#c2571a; --warn-soft:#fbeadd; --chip:#efebe3; --blue:#3b78c4;
   --shadow:0 1px 2px rgba(40,30,10,.06);
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#171614; --card:#22201d; --ink:#f0ece4; --sub:#a09a8e; --line:#35322d;
     --accent:#5fbf93; --accent-ink:#10231a; --accent-soft:#223a2f;
-    --warn:#f0935a; --warn-soft:#3d2a1d; --chip:#2e2b27;
+    --warn:#f0935a; --warn-soft:#3d2a1d; --chip:#2e2b27; --blue:#7fb0ee;
     --shadow:none;
   }
 }
@@ -35,49 +35,80 @@ body{
   padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 84px);
   max-width:560px;margin:0 auto;
 }
-h1{font-size:22px;margin:4px 2px 14px;letter-spacing:.02em}
+h1{font-size:22px;margin:4px 2px 14px;letter-spacing:.02em;display:flex;align-items:flex-start;gap:8px}
 h1 small{display:block;font-size:13px;font-weight:500;color:var(--sub);letter-spacing:0}
 h2{font-size:14px;color:var(--sub);font-weight:600;margin:0;letter-spacing:.04em}
+.gear{font-size:20px;padding:4px 6px;filter:grayscale(1);opacity:.7}
 .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
-.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;min-height:30px}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;min-height:30px;gap:8px}
 .sec{margin:18px 4px 8px;display:flex;align-items:center;justify-content:space-between}
 .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.row:first-child,.head + .row{border-top:0}
+.row:first-child,.head + .row,.norule{border-top:0}
 .grow{flex:1;min-width:0}
 .name{font-weight:600;overflow-wrap:anywhere}
 .sub{font-size:12.5px;color:var(--sub)}
 .warn{color:var(--warn)}
 .empty{color:var(--sub);font-size:14px;padding:6px 0}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}
 .btn{background:var(--chip);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap}
 .btn.pri{background:var(--accent);color:var(--accent-ink)}
 .btn.soft{background:var(--accent-soft);color:var(--accent)}
 .btn.ghost{background:none;color:var(--accent);padding:6px 8px}
 .btn.danger{background:var(--warn-soft);color:var(--warn)}
 .btn.big{display:block;width:100%;padding:14px;font-size:17px;border-radius:14px}
-.btn:active{opacity:.6}
+.btn:active,.chip:active,.cell:active{opacity:.6}
+.btn[disabled]{opacity:.5}
 .check{width:30px;height:30px;border-radius:50%;border:2px solid var(--accent);flex:none}
 .check:active{background:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--chip);border-radius:999px;padding:6px 12px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px 2px;scrollbar-width:none}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{background:var(--chip);border-radius:999px;padding:6px 12px;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .chip.on{background:var(--accent);color:var(--accent-ink)}
 .chip.hot{background:var(--warn-soft);color:var(--warn)}
+.chip.link{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .chip .x{font-size:16px;line-height:1;opacity:.7}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;padding:8px 0;border-radius:10px;font-size:15px;font-weight:600;color:var(--sub)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.slot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--sub);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.slot.now{background:var(--accent-soft);color:var(--accent)}
 .inrow{display:flex;gap:8px;margin-top:10px}
 input,select,textarea{
   font:inherit;font-size:16px;color:var(--ink);background:var(--bg);
   border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0;
 }
+input[type=search]{-webkit-appearance:none;appearance:none}
 textarea{min-height:120px;font-size:13px;font-family:ui-monospace,monospace}
-label{display:block;font-size:13px;color:var(--sub);margin:12px 0 4px}
+label,.label{display:block;font-size:13px;color:var(--sub);margin:12px 0 4px}
 .bar{height:5px;border-radius:3px;background:var(--chip);margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .bar.due i{background:var(--warn)}
-.result{text-align:center;padding:18px 6px 8px}
+.result{text-align:center;padding:16px 6px 6px}
+.result .pre{font-size:13px;color:var(--sub);min-height:20px}
 .result .big{font-size:26px;font-weight:700;min-height:40px;overflow-wrap:anywhere}
-.result .why{font-size:13px;color:var(--warn);min-height:20px;margin-top:4px}
+.result .why{font-size:13px;color:var(--warn);min-height:20px;margin-top:2px}
 .two{display:flex;gap:8px;margin-top:12px}
 .two .btn{flex:1;padding:12px;font-size:15px;border-radius:12px}
+.block{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+details > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:30px}
+details > summary::-webkit-details-marker{display:none}
+details > summary::after{content:"＋";color:var(--sub);font-size:14px}
+details[open] > summary::after{content:"－"}
+details[open] > summary{margin-bottom:4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal .dow{font-size:11px;color:var(--sub);padding:4px 0}
+.cell{border-radius:10px;padding:6px 0 4px;min-height:46px;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.cell.today{font-weight:800;color:var(--accent)}
+.cell.sel{background:var(--accent-soft)}
+.cell.past{color:var(--sub)}
+.dots{display:flex;gap:3px;height:6px}
+.dots i{width:6px;height:6px;border-radius:50%}
+.d-meal{background:var(--accent)} .d-chore{background:var(--warn)} .d-buy{background:var(--blue)}
+.dots i.fut{opacity:.45}
+.legend{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--sub);margin-top:10px}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
 nav{
   position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;
   background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -94,12 +125,14 @@ nav .badge{position:absolute;top:0;left:calc(50% + 8px);background:var(--warn);c
 }
 #toast.show{display:flex}
 #toast button{color:var(--bg);font-weight:700;text-decoration:underline;white-space:nowrap}
-dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:18px;width:min(92vw,440px)}
+dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:18px;width:min(92vw,440px);max-height:86vh}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h3{margin:0 0 4px;font-size:17px}
+.dlglist{max-height:48vh;overflow-y:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
 .dlgbtns{display:flex;gap:8px;margin-top:18px}
 .dlgbtns .btn{flex:1;padding:12px;border-radius:12px}
 .note{font-size:12.5px;color:var(--sub);margin-top:8px}
+[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -110,16 +143,31 @@ dialog h3{margin:0 0 4px;font-size:17px}
 
 <script>
 "use strict";
-/* ---------- 基本ユーティリティ ---------- */
-const KEY = "kurashi-hub-v1";
+/* =====================================================================
+   くらしハブ v2
+   データはこの端末の localStorage にだけ保存される。
+   ===================================================================== */
+const KEY = "kurashi-hub-v1";       // 保存キー（v1から引き継ぐため名前はそのまま）
 const DAY = 86400000;
+const DOW = "日月火水木金土";
+const SLOTS = [["b","朝"],["l","昼"],["d","夜"]];
+const SLOT_NAME = { b:"朝ごはん", l:"昼ごはん", d:"夜ごはん" };
+const GENRES = [["和","和食"],["洋","洋食"],["中","中華"],["麺","麺"],["丼","丼・ごはん"],["軽","軽め"],["外","外・買う"],["他","その他"]];
+
+/* ---------- 基本ユーティリティ ---------- */
 function fmt(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 function today(){ return fmt(new Date()); }
 function parse(s){ const p = s.split("-").map(Number); return new Date(p[0], p[1]-1, p[2]); }
 function daysBetween(a, b){ return Math.round((parse(b) - parse(a)) / DAY); }
 function since(s){ return daysBetween(s, today()); }
+function addDays(s, n){ const d = parse(s); d.setDate(d.getDate() + n); return fmt(d); }
 function ago(s){ const n = since(s); return n <= 0 ? "今日" : n === 1 ? "昨日" : n + "日前"; }
+function md(s){ const d = parse(s); return (d.getMonth()+1) + "/" + d.getDate(); }
+function jdate(s){ const d = parse(s); return (d.getMonth()+1) + "月" + d.getDate() + "日（" + DOW[d.getDay()] + "）"; }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function nowSlot(){ const hr = new Date().getHours(); return hr < 10 ? "b" : hr < 15 ? "l" : "d"; }
+// 検索用：カタカナ→ひらがな、小文字化、空白除去
+function norm(s){ return String(s).toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/[\s　]/g, ""); }
 
 function h(tag, attrs){
   const e = document.createElement(tag);
@@ -141,56 +189,283 @@ function h(tag, attrs){
   return e;
 }
 
-/* ---------- 初期データ ---------- */
+/* =====================================================================
+   候補データ（アプリ側に持つ。使ったものだけ保存データに入る）
+   ===================================================================== */
+// 買い物の候補：「名前:よみ」。よみは漢字を含むものだけ。
+const ITEM_SRC = [
+  ["野菜・果物", "玉ねぎ:たまねぎ にんじん:人参 じゃがいも キャベツ 白菜:はくさい 大根:だいこん 長ねぎ:ながねぎ 小ねぎ:こねぎ もやし ほうれん草:ほうれんそう 小松菜:こまつな ブロッコリー ピーマン なす トマト ミニトマト きゅうり レタス にら しめじ えのき しいたけ まいたけ エリンギ かぼちゃ さつまいも れんこん ごぼう アボカド 生姜:しょうが にんにく 大葉:おおば 水菜:みずな 豆苗:とうみょう バナナ りんご みかん レモン キウイ"],
+  ["肉・魚", "豚こま肉:ぶたこまにく 豚バラ肉:ぶたばらにく 豚ロース:ぶたろーす 鶏もも肉:とりももにく 鶏むね肉:とりむねにく ささみ 手羽元:てばもと ひき肉:ひきにく 牛こま肉:ぎゅうこまにく ベーコン ハム ウインナー 鮭:さけ さば ぶり たら 刺身:さしみ えび しらす ツナ缶:つなかん さば缶:さばかん"],
+  ["卵・乳製品・大豆", "卵:たまご 牛乳:ぎゅうにゅう ヨーグルト チーズ バター 豆腐:とうふ 納豆:なっとう 油揚げ:あぶらあげ 厚揚げ:あつあげ 豆乳:とうにゅう キムチ"],
+  ["主食", "米:こめ 食パン:しょくぱん パスタ うどん そば 中華麺:ちゅうかめん そうめん 餅:もち シリアル オートミール パックごはん インスタントラーメン カップ麺:かっぷめん"],
+  ["調味料", "醤油:しょうゆ 味噌:みそ 塩:しお 砂糖:さとう こしょう みりん 料理酒:りょうりしゅ 酢:す サラダ油:さらだあぶら ごま油:ごまあぶら オリーブオイル マヨネーズ ケチャップ ソース めんつゆ ポン酢:ぽんず 白だし:しろだし 顆粒だし:かりゅうだし コンソメ 鶏ガラスープの素:とりがらすーぷのもと 片栗粉:かたくりこ 小麦粉:こむぎこ パン粉:ぱんこ カレールー シチュールー 焼肉のたれ:やきにくのたれ 豆板醤:とうばんじゃん オイスターソース わさび からし ドレッシング ごま のり わかめ かつお節:かつおぶし トマト缶:とまとかん ジャム はちみつ"],
+  ["冷凍・加工", "冷凍うどん:れいとううどん 冷凍餃子:れいとうぎょうざ 冷凍チャーハン:れいとうちゃーはん 冷凍パスタ:れいとうぱすた 冷凍野菜:れいとうやさい 冷凍唐揚げ:れいとうからあげ レトルトカレー パスタソース インスタント味噌汁:いんすたんとみそしる ふりかけ お茶漬けの素:おちゃづけのもと 鍋つゆ:なべつゆ 麻婆豆腐の素:まーぼーどうふのもと"],
+  ["飲み物・おやつ", "水:みず お茶:おちゃ コーヒー 紅茶:こうちゃ 炭酸水:たんさんすい 野菜ジュース:やさいじゅーす スポーツドリンク お菓子:おかし アイス チョコレート プロテイン"],
+  ["キッチン", "食器用洗剤:しょっきようせんざい スポンジ ラップ アルミホイル クッキングシート キッチンペーパー ゴミ袋:ごみぶくろ ポリ袋:ぽりぶくろ 保存袋:ほぞんぶくろ 排水口ネット:はいすいこうねっと キッチン用漂白剤:きっちんようひょうはくざい ふきん 割り箸:わりばし"],
+  ["洗濯", "洗濯洗剤:せんたくせんざい 柔軟剤:じゅうなんざい 漂白剤:ひょうはくざい 洗濯ネット:せんたくねっと 洗濯槽クリーナー:せんたくそうくりーなー ハンガー"],
+  ["バス・トイレ", "トイレットペーパー シャンプー コンディショナー ボディソープ ハンドソープ 洗顔料:せんがんりょう 歯磨き粉:はみがきこ 歯ブラシ:はぶらし デンタルフロス マウスウォッシュ カミソリ シェービングフォーム お風呂用洗剤:おふろようせんざい トイレ用洗剤:といれようせんざい カビ取り剤:かびとりざい パイプクリーナー 入浴剤:にゅうよくざい 化粧水:けしょうすい 乳液:にゅうえき 日焼け止め:ひやけどめ 綿棒:めんぼう"],
+  ["掃除・リビング", "ティッシュ ウェットティッシュ フローリングシート 粘着クリーナーの替え:ねんちゃくくりーなーのかえ 消臭スプレー:しょうしゅうすぷれー 除湿剤:じょしつざい 防虫剤:ぼうちゅうざい 殺虫剤:さっちゅうざい 電池:でんち 電球:でんきゅう マスク 絆創膏:ばんそうこう カイロ"]
+];
+const CAT_ORDER = ["野菜・果物","肉・魚","卵・乳製品・大豆","主食","食品ストック","調味料","冷凍・加工","飲み物・おやつ","キッチン","洗濯","バス・トイレ","掃除・リビング","リビング","その他"];
+const CATALOG = [], CAT_BY_NAME = {};
+ITEM_SRC.forEach(([cat, str]) => str.split(" ").forEach(t => {
+  const [name, yomi] = t.split(":");
+  const c = { name: name, cat: cat, key: norm(name) + "|" + norm(yomi || "") };
+  CATALOG.push(c); CAT_BY_NAME[name] = c;
+}));
+const STARTER_ITEMS = "米 卵 牛乳 食パン 醤油 サラダ油 味噌 食器用洗剤 スポンジ ラップ ゴミ袋 キッチンペーパー 洗濯洗剤 柔軟剤 トイレットペーパー シャンプー コンディショナー ボディソープ ハンドソープ 歯磨き粉 歯ブラシ お風呂用洗剤 トイレ用洗剤 ティッシュ".split(" ");
+
+// ごはんの候補：名前|ジャンル|枠(b朝 l昼 d夜)|食材
+const MEAL_CAT_VER = 1;
+const MEAL_SRC = `
+カレー|洋|ld|玉ねぎ,にんじん,じゃがいも,豚こま肉,カレールー
+野菜炒め|中|ld|キャベツ,もやし,豚こま肉,にんじん,ピーマン
+親子丼|丼|ld|鶏もも肉,卵,玉ねぎ
+豚の生姜焼き|和|ld|豚ロース,玉ねぎ,キャベツ,生姜
+トマトパスタ|麺|ld|パスタ,ベーコン,玉ねぎ,トマト缶,なす
+チャーハン|丼|ld|卵,長ねぎ,ハム
+鍋|和|d|白菜,豚バラ肉,豆腐,長ねぎ,しめじ
+うどん|麺|bld|冷凍うどん,卵,長ねぎ
+オムライス|洋|ld|卵,鶏もも肉,玉ねぎ,ケチャップ
+麻婆豆腐|中|ld|豆腐,ひき肉,長ねぎ
+肉じゃが|和|d|じゃがいも,玉ねぎ,にんじん,牛こま肉
+焼き魚定食|和|d|鮭,大根
+納豆ごはんと味噌汁|和|bld|納豆,豆腐,卵,わかめ
+鶏の照り焼き|和|ld|鶏もも肉
+唐揚げ|和|ld|鶏もも肉,片栗粉,生姜,にんにく
+チキン南蛮|和|d|鶏むね肉,卵,玉ねぎ
+豚汁定食|和|d|豚こま肉,大根,にんじん,ごぼう,味噌
+キムチ鍋|和|d|キムチ,豚バラ肉,豆腐,にら,もやし
+すき焼き風煮|和|d|牛こま肉,長ねぎ,豆腐,白菜
+おでん|和|d|大根,卵
+さばの味噌煮|和|d|さば,生姜,味噌
+ぶりの照り焼き|和|d|ぶり
+鮭のホイル焼き|和|d|鮭,しめじ,玉ねぎ,バター
+肉豆腐|和|d|牛こま肉,豆腐,長ねぎ
+厚揚げと小松菜の煮びたし|和|d|厚揚げ,小松菜
+冷しゃぶ|和|ld|豚バラ肉,レタス,きゅうり
+とんかつ|和|d|豚ロース,キャベツ,パン粉,卵
+お好み焼き|和|ld|キャベツ,豚バラ肉,卵,小麦粉
+炊き込みごはん|和|d|鶏もも肉,にんじん,しめじ,油揚げ
+卵焼きと味噌汁の定食|和|bd|卵,豆腐,わかめ
+弁当を作る|和|l|卵,冷凍唐揚げ,米
+牛丼|丼|ld|牛こま肉,玉ねぎ
+豚丼|丼|ld|豚バラ肉,玉ねぎ
+カツ丼|丼|ld|豚ロース,卵,玉ねぎ
+そぼろ丼|丼|ld|ひき肉,卵
+海鮮丼|丼|ld|刺身
+しらす丼|丼|bl|しらす,卵,大葉
+天津飯|丼|ld|卵,長ねぎ
+ロコモコ丼|丼|ld|ひき肉,卵,レタス
+ビビンバ|丼|ld|ひき肉,ほうれん草,もやし,にんじん,卵
+タコライス|丼|ld|ひき肉,レタス,トマト,チーズ
+ガパオライス|丼|ld|ひき肉,ピーマン,卵
+中華丼|丼|ld|白菜,豚こま肉,にんじん
+卵かけごはん|丼|bl|卵
+ハヤシライス|洋|ld|牛こま肉,玉ねぎ
+シチュー|洋|d|鶏もも肉,玉ねぎ,にんじん,じゃがいも,牛乳,シチュールー
+ハンバーグ|洋|d|ひき肉,玉ねぎ,卵,パン粉
+チキンソテー|洋|d|鶏もも肉
+ポークソテー|洋|d|豚ロース
+グラタン|洋|d|鶏もも肉,玉ねぎ,牛乳,チーズ
+ドリア|洋|ld|ひき肉,玉ねぎ,牛乳,チーズ
+ポトフ|洋|d|ウインナー,キャベツ,にんじん,じゃがいも,コンソメ
+ミネストローネ|洋|ld|トマト缶,玉ねぎ,にんじん,ベーコン,キャベツ
+鶏のトマト煮|洋|d|鶏もも肉,トマト缶,玉ねぎ,しめじ
+キーマカレー|洋|ld|ひき肉,玉ねぎ,にんじん,カレールー
+ジャーマンポテト|洋|d|じゃがいも,ウインナー,玉ねぎ
+鮭のムニエル|洋|d|鮭,バター,小麦粉
+オムレツ|洋|bd|卵,チーズ
+ピザトースト|洋|bl|食パン,チーズ,ケチャップ,ウインナー
+目玉焼きとウインナー|洋|b|卵,ウインナー
+スクランブルエッグ|洋|b|卵,牛乳
+回鍋肉|中|ld|キャベツ,豚バラ肉,ピーマン
+青椒肉絲|中|d|ピーマン,豚こま肉
+麻婆なす|中|ld|なす,ひき肉,長ねぎ
+エビチリ|中|d|えび,長ねぎ
+酢豚|中|d|豚ロース,玉ねぎ,ピーマン,にんじん
+八宝菜|中|d|白菜,豚こま肉,にんじん,えび
+餃子|中|d|冷凍餃子
+棒棒鶏|中|ld|鶏むね肉,きゅうり,トマト
+ニラ玉|中|ld|にら,卵
+豚キムチ|中|ld|豚バラ肉,キムチ,にら
+卵とトマトの炒め|中|ld|卵,トマト
+ミートソースパスタ|麺|ld|パスタ,ひき肉,玉ねぎ,トマト缶
+カルボナーラ|麺|ld|パスタ,ベーコン,卵,チーズ
+ペペロンチーノ|麺|ld|パスタ,にんにく,ベーコン
+和風きのこパスタ|麺|ld|パスタ,しめじ,ベーコン,バター
+ナポリタン|麺|ld|パスタ,ウインナー,玉ねぎ,ピーマン,ケチャップ
+たらこパスタ|麺|ld|パスタ,パスタソース
+焼きうどん|麺|ld|冷凍うどん,豚こま肉,キャベツ
+カレーうどん|麺|ld|冷凍うどん,カレールー,長ねぎ,豚こま肉
+釜玉うどん|麺|bl|冷凍うどん,卵
+そば|麺|ld|そば,長ねぎ
+焼きそば|麺|ld|中華麺,豚こま肉,キャベツ,もやし
+ラーメン|麺|ld|インスタントラーメン,卵,もやし,長ねぎ
+冷やし中華|麺|ld|中華麺,きゅうり,ハム,卵
+そうめん|麺|ld|そうめん,長ねぎ
+トースト|軽|b|食パン,バター
+目玉焼きトースト|軽|b|食パン,卵
+ハムチーズトースト|軽|b|食パン,ハム,チーズ
+フレンチトースト|軽|b|食パン,卵,牛乳
+ホットサンド|軽|bl|食パン,ハム,チーズ
+サンドイッチ|軽|bl|食パン,ハム,レタス,卵
+シリアル|軽|b|シリアル,牛乳
+オートミール|軽|b|オートミール,牛乳
+ヨーグルトとバナナ|軽|b|ヨーグルト,バナナ
+バナナだけ|軽|b|バナナ
+ごはんと味噌汁|軽|b|米,インスタント味噌汁
+納豆ごはん|軽|b|納豆
+おにぎり|軽|bl|米,のり,鮭
+お茶漬け|軽|bld|お茶漬けの素
+雑炊|軽|bd|卵,長ねぎ
+湯豆腐|軽|d|豆腐,長ねぎ
+具だくさん味噌汁|軽|bd|豆腐,大根,にんじん,油揚げ,味噌
+野菜スープ|軽|ld|キャベツ,にんじん,玉ねぎ,ベーコン,コンソメ
+サラダチキンのサラダ|軽|ld|鶏むね肉,レタス,トマト
+プロテインだけ|軽|b|プロテイン
+作り置きの残り|軽|bld|
+外食|外|ld|
+コンビニ・惣菜|外|bld|
+冷凍食品|外|ld|
+学食|外|l|
+弁当を買う|外|ld|
+カップ麺|外|ld|
+牛丼チェーン|外|ld|
+ラーメン屋|外|ld|
+定食屋|外|ld|
+ファストフード|外|ld|
+テイクアウト・出前|外|d|
+回転寿司|外|d|
+パン屋・カフェ|外|bl|
+菓子パン|外|b|
+コンビニおにぎり|外|bl|
+`.trim().split("\n").map(line => {
+  const p = line.split("|");
+  return { name: p[0], genre: p[1], slots: p[2].split(""), ing: p[3] ? p[3].split(",") : [] };
+});
+// v1 の初期メニューの食材（そのまま残っていたら新しい食材名に置き換えるため）
+const V1_ING = {"カレー":"玉ねぎ,にんじん,じゃがいも,豚肉","野菜炒め":"キャベツ,もやし,豚肉,にんじん,ピーマン","親子丼":"鶏肉,卵,玉ねぎ","豚の生姜焼き":"豚肉,玉ねぎ,キャベツ","トマトパスタ":"ベーコン,玉ねぎ,トマト缶,なす","チャーハン":"卵,ねぎ,ごはん,ハム","鍋":"白菜,豚肉,豆腐,ねぎ,きのこ","うどん":"うどん,卵,ねぎ","オムライス":"卵,鶏肉,玉ねぎ,ごはん","麻婆豆腐":"豆腐,ひき肉,ねぎ","肉じゃが":"じゃがいも,玉ねぎ,にんじん,牛肉","焼き魚定食":"魚,大根","納豆ごはんと味噌汁":"納豆,豆腐,卵,わかめ"};
+
+// 家事の候補：名前|日数（w は曜日で決めるもの）
+const CHORE_SRC = `
+燃えるゴミ|w
+燃えないゴミ|w
+プラスチックゴミ|w
+資源ゴミ（缶・びん・ペットボトル）|w
+古紙・段ボール|w
+洗濯|3
+タオル交換|3
+植物の水やり|3
+掃除機|7
+トイレ掃除|7
+お風呂掃除|7
+洗面台の掃除|7
+キッチンのシンク掃除|7
+枕カバー交換|7
+シーツ交換|14
+布団を干す|14
+床の拭き掃除|14
+排水口の掃除|14
+コンロまわり|14
+ほこり取り（棚・家電）|14
+郵便物・書類の整理|14
+冷蔵庫の整理|30
+電子レンジの掃除|30
+玄関の掃除|30
+鏡・蛇口の水垢取り|30
+お風呂のカビ取り|30
+歯ブラシ交換|30
+スポンジ交換|30
+家計の見直し|30
+洗濯槽クリーナー|60
+冷凍庫の整理|60
+ゴミ箱を洗う|60
+靴の手入れ|60
+換気扇フィルター|90
+エアコンフィルター|90
+窓・サッシの掃除|90
+ベランダの掃除|90
+浄水カートリッジ交換|90
+カーテンの洗濯|180
+布団・毛布の洗濯|180
+衣替え|180
+防災用品・非常食の確認|180
+`.trim().split("\n").map(line => { const p = line.split("|"); return { name: p[0], every: p[1] === "w" ? null : Number(p[1]), wk: p[1] === "w" }; });
+const STARTER_CHORES = "洗濯 掃除機 トイレ掃除 お風呂掃除 シーツ交換 排水口の掃除 コンロまわり 冷蔵庫の整理 洗濯槽クリーナー 換気扇フィルター エアコンフィルター".split(" ");
+
+/* =====================================================================
+   保存・読み込み・データの引き継ぎ
+   ===================================================================== */
 function preset(){
-  const I = (cat, names) => names.map(n => ({id:uid(), name:n, cat:cat, need:false, buys:[]}));
-  const C = (name, every) => ({id:uid(), name:name, every:every, last:null, log:[]});
-  const M = (name, kind, ing) => ({id:uid(), name:name, kind:kind, ing:ing, last:null});
-  return {
-    v:1,
-    items:[].concat(
-      I("食品ストック", ["米","卵","牛乳","食パン","醤油","サラダ油","味噌"]),
-      I("キッチン", ["食器用洗剤","スポンジ","ラップ","ゴミ袋","キッチンペーパー"]),
-      I("洗濯", ["洗濯洗剤","柔軟剤"]),
-      I("バス・トイレ", ["トイレットペーパー","シャンプー","コンディショナー","ボディソープ","ハンドソープ","歯磨き粉","歯ブラシ","お風呂用洗剤","トイレ用洗剤"]),
-      I("リビング", ["ティッシュ"])
-    ),
-    once:[],
-    chores:[
-      C("洗濯",3), C("掃除機",7), C("トイレ掃除",7), C("お風呂掃除",7),
-      C("シーツ交換",14), C("排水口の掃除",14), C("コンロまわり",14),
-      C("冷蔵庫の整理",30), C("洗濯槽クリーナー",60), C("換気扇フィルター",90), C("エアコンフィルター",90)
-    ],
-    meals:[
-      M("カレー","cook",["玉ねぎ","にんじん","じゃがいも","豚肉"]),
-      M("野菜炒め","cook",["キャベツ","もやし","豚肉","にんじん","ピーマン"]),
-      M("親子丼","cook",["鶏肉","卵","玉ねぎ"]),
-      M("豚の生姜焼き","cook",["豚肉","玉ねぎ","キャベツ"]),
-      M("トマトパスタ","cook",["ベーコン","玉ねぎ","トマト缶","なす"]),
-      M("チャーハン","cook",["卵","ねぎ","ごはん","ハム"]),
-      M("鍋","cook",["白菜","豚肉","豆腐","ねぎ","きのこ"]),
-      M("うどん","cook",["うどん","卵","ねぎ"]),
-      M("オムライス","cook",["卵","鶏肉","玉ねぎ","ごはん"]),
-      M("麻婆豆腐","cook",["豆腐","ひき肉","ねぎ"]),
-      M("肉じゃが","cook",["じゃがいも","玉ねぎ","にんじん","牛肉"]),
-      M("焼き魚定食","cook",["魚","大根"]),
-      M("納豆ごはんと味噌汁","cook",["納豆","豆腐","卵","わかめ"]),
-      M("外食","out",[]),
-      M("コンビニ・惣菜","out",[]),
-      M("冷凍食品","out",[])
-    ],
-    useUp:[],
-    tonight:null
-  };
+  return upgrade({
+    v: 2,
+    items: STARTER_ITEMS.map(n => ({ id: uid(), name: n, cat: CAT_BY_NAME[n].cat, need: false, buys: [] })),
+    once: [],
+    chores: CHORE_SRC.filter(c => STARTER_CHORES.includes(c.name)).map(c => ({ id: uid(), name: c.name, every: c.every, days: null, last: null, log: [] })),
+    meals: [],
+    useUp: []
+  });
+}
+// どの版のデータでも、いまの形にそろえる
+function upgrade(s){
+  if (!s || typeof s !== "object") throw new Error("形式が違います");
+  for (const k of ["items","chores","meals"]) if (!Array.isArray(s[k])) throw new Error("形式が違います");
+  const wasV1 = !(s.v >= 2);
+  s.once = Array.isArray(s.once) ? s.once : [];
+  s.useUp = Array.isArray(s.useUp) ? s.useUp : [];
+  s.bought = Array.isArray(s.bought) ? s.bought : [];
+  s.log = s.log && typeof s.log === "object" ? s.log : {};
+  s.lastBackup = s.lastBackup || null;
+  s.since = s.since || today();
+  s.items.forEach(it => { it.buys = Array.isArray(it.buys) ? it.buys : []; it.need = !!it.need; it.cat = it.cat || "その他"; });
+  s.chores.forEach(c => {
+    c.log = Array.isArray(c.log) ? c.log : [];
+    c.days = Array.isArray(c.days) && c.days.length ? c.days : null;
+    c.every = c.days ? null : Math.max(1, Number(c.every) || 7);
+    if (!c.last && !c.base) c.base = today();   // 追加した日から数え始める
+  });
+  s.meals.forEach(m => {
+    m.ing = Array.isArray(m.ing) ? m.ing : [];
+    if (!m.genre) m.genre = m.kind === "out" ? "外" : "他";
+    if (!Array.isArray(m.slots) || !m.slots.length) m.slots = ["l","d"];
+    m.off = !!m.off;
+    delete m.kind;
+  });
+  // v1 の「今夜のごはん」を履歴へ
+  if (s.tonight){
+    const m = s.meals.find(x => x.id === s.tonight.id);
+    if (m && s.tonight.date){ (s.log[s.tonight.date] = s.log[s.tonight.date] || {}).d = { id: m.id, name: m.name }; }
+  }
+  delete s.tonight;
+  // メニュー候補を合流（同じ名前は重複させない）
+  if ((s.mealCat || 0) < MEAL_CAT_VER){
+    for (const c of MEAL_SRC){
+      const m = s.meals.find(x => x.name === c.name);
+      if (!m) s.meals.push({ id: uid(), name: c.name, genre: c.genre, slots: c.slots.slice(), ing: c.ing.slice(), last: null, off: false });
+      else if (wasV1){
+        m.genre = c.genre; m.slots = c.slots.slice();
+        if (m.ing.join(",") === V1_ING[c.name]) m.ing = c.ing.slice();
+      }
+    }
+    s.mealCat = MEAL_CAT_VER;
+  }
+  s.v = 2;
+  return s;
 }
 
-/* ---------- 保存 ---------- */
 let state;
 let storageOK = true;
 function load(){
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { state = normalize(JSON.parse(raw)); return; }
+    if (raw){
+      const parsed = JSON.parse(raw);
+      if (!(parsed.v >= 2)) localStorage.setItem(KEY + "-before-v2", raw);  // 念のため旧データを残す
+      state = upgrade(parsed);
+      save();
+      return;
+    }
   } catch (e) { storageOK = false; }
   state = preset();
 }
@@ -198,20 +473,11 @@ function save(){
   try { localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; }
   catch (e) { storageOK = false; }
 }
-function normalize(s){
-  if (!s || typeof s !== "object") throw new Error("形式が違います");
-  for (const k of ["items","chores","meals"]) if (!Array.isArray(s[k])) throw new Error("形式が違います");
-  s.once = Array.isArray(s.once) ? s.once : [];
-  s.useUp = Array.isArray(s.useUp) ? s.useUp : [];
-  s.tonight = s.tonight || null;
-  s.items.forEach(it => { it.buys = Array.isArray(it.buys) ? it.buys : []; it.need = !!it.need; it.cat = it.cat || "その他"; });
-  s.chores.forEach(c => { c.log = Array.isArray(c.log) ? c.log : []; c.every = Math.max(1, Number(c.every) || 7); });
-  s.meals.forEach(m => { m.ing = Array.isArray(m.ing) ? m.ing : []; m.kind = m.kind === "out" ? "out" : "cook"; });
-  return s;
-}
 
-/* ---------- 買い時の予想 ----------
-   直近の購入日（最大6回）の間隔の平均。間隔が2つ以上たまるまでは「参考」扱い。 */
+/* =====================================================================
+   買い物
+   ===================================================================== */
+// 買い時の予想：直近の購入日（最大6回）の間隔の平均。間隔が2つ以上たまるまでは「参考」扱い。
 function cycle(it){
   const b = it.buys.slice(-6);
   if (b.length < 2) return null;
@@ -220,50 +486,140 @@ function cycle(it){
   if (avg < 1) return null;
   return { avg: avg, n: n, left: Math.round(avg - since(b[b.length-1])) };
 }
-function isSoon(it){
-  const c = cycle(it);
-  return !it.need && c && c.n >= 2 && c.left <= 3;
-}
+function isSoon(it){ const c = cycle(it); return !it.need && c && c.n >= 2 && c.left <= 3; }
 function cycleText(it){
   const c = cycle(it);
-  if (!c){
-    return it.buys.length ? "前回 " + ago(it.buys[it.buys.length-1]) : "";
-  }
+  if (!c) return it.buys.length ? "前回 " + ago(it.buys[it.buys.length-1]) : "";
   const a = Math.round(c.avg);
   if (c.n < 2) return "参考：前回の間隔 " + a + "日";
   return (c.left > 0 ? "あと約" + c.left + "日" : "そろそろ切れる頃") + "（約" + a + "日周期）";
 }
-
-/* ---------- 家事 ---------- */
-function ratio(c){ return c.last ? since(c.last) / c.every : 1.5; }
-function choreSub(c){ return (c.last ? ago(c.last) : "まだ記録なし") + " ・ " + c.every + "日ごと"; }
-function dueChores(){ return state.chores.filter(c => ratio(c) >= 1).sort((a,b) => ratio(b) - ratio(a)); }
-
-/* ---------- ごはん ---------- */
-function matches(m){
-  return state.useUp.filter(u => m.ing.some(g => g && (u.name.includes(g) || g.includes(u.name)))).map(u => u.name);
+function catRank(c){ const i = CAT_ORDER.indexOf(c); return i < 0 ? 98 : i; }
+function catsSorted(){ return [...new Set(state.items.map(i => i.cat))].sort((a,b) => catRank(a) - catRank(b)); }
+function needItems(){ return state.items.filter(i => i.need).sort((a,b) => catRank(a.cat) - catRank(b.cat)); }
+function onList(name){ return state.items.some(i => i.name === name && i.need) || state.once.some(o => o.name === name); }
+function itemKey(name){ const c = CAT_BY_NAME[name]; return c ? c.key : norm(name) + "|"; }
+// 名前で買い物リストへ（定番→候補→今回だけ の順に探す）
+function addByName(name){
+  const it = state.items.find(i => i.name === name);
+  if (it) { it.need = true; return; }
+  const c = CAT_BY_NAME[name];
+  if (c) { state.items.push({ id: uid(), name: name, cat: c.cat, need: true, buys: [] }); return; }
+  if (!state.once.some(o => o.name === name)) state.once.push({ id: uid(), name: name });
 }
-function pickMeal(filter){
-  let pool = state.meals.filter(m => filter === "all" || m.kind === filter);
-  if (!pool.length) return null;
-  const fresh = pool.filter(m => !m.last || since(m.last) > 2);
-  if (fresh.length) pool = fresh;
-  if (ui.result && pool.length > 1) pool = pool.filter(m => m.id !== ui.result);
-  const w = pool.map(m => 1 + 2 * matches(m).length);
+function searchItems(text){
+  const k = norm(text);
+  if (!k) return [];
+  const out = [], seen = new Set();
+  const rank = key => key.split("|").some(p => p.startsWith(k)) ? 0 : 1;
+  for (const it of state.items){ seen.add(it.name); const key = itemKey(it.name); if (key.includes(k)) out.push({ it: it, r: rank(key) }); }
+  for (const c of CATALOG){ if (!seen.has(c.name) && c.key.includes(k)) out.push({ c: c, r: rank(c.key) + 0.5 }); }
+  return out.sort((a,b) => a.r - b.r).slice(0, 10);
+}
+
+/* =====================================================================
+   家事
+   ===================================================================== */
+function isWeekly(c){ return !!(c.days && c.days.length); }
+function ratio(c){ return since(c.last || c.base || today()) / c.every; }
+function snoozed(c){ return !!(c.snooze && c.snooze > today()); }
+function nextDay(c){   // 曜日の家事：次にやる日
+  for (let i = 0; i < 7; i++){
+    const d = addDays(today(), i);
+    if (c.days.includes(parse(d).getDay()) && !(i === 0 && c.last === today())) return d;
+  }
+  return addDays(today(), 7);
+}
+function isDue(c){
+  if (isWeekly(c)) return nextDay(c) === today();
+  return !snoozed(c) && ratio(c) >= 1;
+}
+function dueDate(c){   // 何日ごとの家事：次のやりどき
+  let d = addDays(c.last || c.base || today(), c.every);
+  if (c.snooze && c.snooze > d) d = c.snooze;
+  return d < today() ? today() : d;
+}
+function sortKey(c){
+  if (isWeekly(c)){ const n = daysBetween(today(), nextDay(c)); return n === 0 ? 3 : 0.9 - n * 0.1; }
+  return snoozed(c) ? Math.min(ratio(c), 0.95) : ratio(c);
+}
+function choreSub(c){
+  if (isWeekly(c)) return "毎週 " + c.days.slice().sort().map(d => DOW[d]).join("・") + (c.last ? " ・ 前回 " + ago(c.last) : "");
+  return (c.last ? ago(c.last) : "まだ記録なし") + " ・ " + c.every + "日ごと" + (snoozed(c) ? " ・ あとで（" + md(c.snooze) + "から）" : "");
+}
+function dueChores(){ return state.chores.filter(isDue).sort((a,b) => sortKey(b) - sortKey(a)); }
+
+/* =====================================================================
+   ごはん
+   ===================================================================== */
+function subseq(a, b){ let i = 0; for (const ch of b){ if (ch === a[i]) i++; if (i === a.length) return true; } return false; }
+// 「豚肉」と「豚こま肉」のような表記ゆれも同じ食材とみなす
+function alike(u, g){
+  const a = norm(u), b = norm(g);
+  if (!a || !b) return false;
+  if (a.includes(b) || b.includes(a)) return true;
+  const s = a.length <= b.length ? a : b, l = s === a ? b : a;
+  return s.length >= 2 && subseq(s, l);
+}
+function matches(m){ return state.useUp.filter(u => m.ing.some(g => alike(u.name, g))).map(u => u.name); }
+function pool(slot, genre){ return state.meals.filter(m => !m.off && m.slots.includes(slot) && (genre === "all" || m.genre === genre)); }
+function pickMeal(){
+  let p = pool(ui.slot, ui.genre);
+  if (!p.length) return null;
+  const fresh = p.filter(m => !m.last || since(m.last) > 2);
+  if (fresh.length) p = fresh;
+  if (ui.result && p.length > 1) p = p.filter(m => m.id !== ui.result);
+  const w = p.map(m => 1 + 2 * matches(m).length);
   let r = Math.random() * w.reduce((a,b) => a + b, 0);
-  for (let i = 0; i < pool.length; i++){ r -= w[i]; if (r <= 0) return pool[i]; }
-  return pool[pool.length-1];
+  for (let i = 0; i < p.length; i++){ r -= w[i]; if (r <= 0) return p[i]; }
+  return p[p.length-1];
+}
+function logged(date, slot){ return (state.log[date] || {})[slot] || null; }
+function setMeal(date, slot, m){
+  const prev = logged(date, slot), prevLast = m.last;
+  (state.log[date] = state.log[date] || {})[slot] = { id: m.id, name: m.name };
+  if (date <= today() && (!m.last || m.last < date)) m.last = date;
+  ui.result = null;
+  commit();
+  toast((date === today() ? "今日の" : md(date) + "の") + SLOT_NAME[slot] + "は「" + m.name + "」", () => {
+    if (prev) state.log[date][slot] = prev; else delete state.log[date][slot];
+    m.last = prevLast;
+  });
+}
+function clearMeal(date, slot){
+  const prev = logged(date, slot);
+  if (!prev) return;
+  delete state.log[date][slot];
+  if (!Object.keys(state.log[date]).length) delete state.log[date];
+  commit();
+  toast("記録を消しました", () => { (state.log[date] = state.log[date] || {})[slot] = prev; });
+}
+function recipeLinks(m){
+  const q = encodeURIComponent(m.name + " レシピ");
+  const L = [];
+  if (m.url && /^https:\/\//.test(m.url)) L.push(["保存したレシピ", m.url]);
+  L.push(["Google", "https://www.google.com/search?q=" + q]);
+  L.push(["クックパッド", "https://www.google.com/search?q=" + encodeURIComponent(m.name + " クックパッド")]);
+  L.push(["YouTube", "https://www.youtube.com/results?search_query=" + q]);
+  return h("div", { class:"chips" }, L.map(x => h("a", { class:"chip link", href: x[1], target:"_blank", rel:"noopener" }, x[0])));
 }
 
-/* ---------- 画面状態 ---------- */
-const ui = { tab:"home", edit:{shop:false, chore:false, meal:false}, filter:"all", result:null, spinning:false };
+/* =====================================================================
+   画面まわりの共通部品
+   ===================================================================== */
+const _n = new Date();
+const ui = { tab:"home", edit:{shop:false, chore:false, meal:false}, slot: nowSlot(), genre:"all", result:null, spinning:false,
+             month:[_n.getFullYear(), _n.getMonth()], day: today(), closed:{}, drawn: today() };
 const app = document.getElementById("app");
-const TABS = [["home","🏠","今日"],["shop","🛒","買い物"],["meal","🍚","ごはん"],["chore","🧹","家事"],["conf","⚙️","設定"]];
+const TABS = [["home","🏠","今日"],["shop","🛒","買い物"],["meal","🍚","ごはん"],["chore","🧹","家事"],["cal","📅","カレンダー"]];
 
 function go(tab){ ui.tab = tab; render(); window.scrollTo(0,0); }
 function commit(){ save(); render(); }
+function title(text, sub){
+  return h("h1", null, h("span", { class:"grow" }, text, sub ? h("small", null, sub) : null),
+    h("button", { class:"gear", "aria-label":"設定", onclick: () => go("conf") }, "⚙️"));
+}
 
-/* ---------- トースト（元に戻す） ---------- */
 let toastTimer = null, undoFn = null;
 function toast(msg, undo){
   const t = document.getElementById("toast");
@@ -278,10 +634,82 @@ document.getElementById("toastUndo").addEventListener("click", () => {
   if (undoFn) { undoFn(); undoFn = null; commit(); }
   document.getElementById("toast").classList.remove("show");
 });
+function copyText(text, okMsg, fallback){
+  const fail = () => { if (fallback) fallback(); else toast("コピーできませんでした"); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(okMsg), fail);
+  else fail();
+}
 
-/* ---------- 操作 ---------- */
+const dlg = document.getElementById("dlg");
+function closeDlg(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+function openDlg(nodes){
+  dlg.replaceChildren(...nodes.filter(Boolean));
+  if (!dlg.open){ if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
+}
+// 追加・編集フォーム。fields: {key,label,value,hint,type:'text'|'number'|'select'|'multi',options,list}
+function openForm(titleText, fields, onSave, onDelete){
+  const get = {};
+  const form = h("form", { onsubmit: e => {
+    e.preventDefault();
+    const out = {};
+    for (const f of fields) out[f.key] = get[f.key]();
+    if (!out[fields[0].key]) return;
+    if (onSave(out) === false) return;
+    closeDlg(); commit();
+  }}, h("h3", { text: titleText }));
+  for (const f of fields){
+    if (f.type === "multi"){
+      const sel = new Set(f.value || []);
+      const box = h("div", { class:"chips" }, f.options.map(o => {
+        const b = h("button", { type:"button", class:"chip" + (sel.has(o[0]) ? " on" : ""), onclick: () => {
+          if (sel.has(o[0])) sel.delete(o[0]); else sel.add(o[0]);
+          b.classList.toggle("on");
+        }}, o[1]);
+        return b;
+      }));
+      get[f.key] = () => f.options.map(o => o[0]).filter(v => sel.has(v));
+      form.append(h("div", { class:"label" }, f.label), box);
+      continue;
+    }
+    let el;
+    if (f.type === "select") el = h("select", null, f.options.map(o => h("option", { value: o[0], selected: o[0] === f.value }, o[1])));
+    else {
+      el = h("input", { type: f.type || "text", value: f.value == null ? "" : f.value, placeholder: f.hint || "", inputmode: f.type === "number" ? "numeric" : null, min: f.type === "number" ? 1 : null, list: f.list ? "dl-" + f.key : null, autocomplete:"off" });
+      if (f.list) form.append(h("datalist", { id: "dl-" + f.key }, f.list.map(v => h("option", { value: v }))));
+    }
+    get[f.key] = () => el.value.trim();
+    form.append(h("label", null, f.label, el));
+  }
+  form.append(h("div", { class:"dlgbtns" },
+    onDelete ? h("button", { type:"button", class:"btn danger", onclick: () => { onDelete(); closeDlg(); commit(); } }, "削除") : null,
+    h("button", { type:"button", class:"btn", onclick: closeDlg }, "キャンセル"),
+    h("button", { type:"submit", class:"btn pri" }, "保存")));
+  openDlg([form]);
+}
+// 絞り込みつきの選択リスト
+function openPicker(titleText, rows, footer){
+  const list = h("div", { class:"dlglist" }, rows.map(r => r.el));
+  const q = h("input", { type:"search", placeholder:"絞り込み", autocomplete:"off", oninput: () => {
+    const k = norm(q.value);
+    rows.forEach(r => { r.el.hidden = !!k && !r.key.includes(k); });
+  }});
+  openDlg([h("h3", { text: titleText }), h("div", { style:"margin-top:10px" }, q), list,
+    h("div", { class:"dlgbtns" }, footer, h("button", { class:"btn", onclick: closeDlg }, "閉じる"))]);
+}
+
+function addRow(placeholder, onAdd){
+  const input = h("input", { type:"text", placeholder: placeholder, enterkeyhint:"done", autocomplete:"off" });
+  return h("form", { class:"inrow", onsubmit: e => { e.preventDefault(); const v = input.value.trim(); if (!v) return; onAdd(v); commit(); } },
+    input, h("button", { class:"btn pri", type:"submit" }, "追加"));
+}
+function editToggle(key){
+  return h("button", { class:"btn ghost", onclick: () => { ui.edit[key] = !ui.edit[key]; render(); } }, ui.edit[key] ? "完了" : "編集");
+}
+
+/* =====================================================================
+   操作
+   ===================================================================== */
 function markLow(it){ it.need = true; commit(); toast("「" + it.name + "」を買うものに追加"); }
-function unmark(it){ it.need = false; commit(); }
 function bought(it){
   const t = today();
   const added = it.buys[it.buys.length-1] !== t;
@@ -293,30 +721,38 @@ function bought(it){
 function boughtOnce(o){
   const i = state.once.indexOf(o);
   state.once.splice(i, 1);
+  const rec = { date: today(), name: o.name };
+  state.bought.push(rec);
+  if (state.bought.length > 300) state.bought.shift();
   commit();
-  toast("「" + o.name + "」を購入済みに", () => { state.once.splice(i, 0, o); });
+  toast("「" + o.name + "」を購入済みに", () => { state.once.splice(i, 0, o); state.bought = state.bought.filter(x => x !== rec); });
+}
+function shareList(){
+  const names = needItems().map(i => i.name).concat(state.once.map(o => o.name));
+  if (!names.length) { toast("買うものがありません"); return; }
+  const text = "買うもの\n" + names.map(n => "・" + n).join("\n");
+  if (navigator.share) navigator.share({ text: text }).catch(() => {});
+  else copyText(text, "リストをコピーしました");
 }
 function choreDone(c){
-  const prev = c.last, t = today();
+  const prev = c.last, prevSnooze = c.snooze, t = today();
   const added = prev !== t;
-  c.last = t;
-  if (added) { c.log.push(t); if (c.log.length > 20) c.log.shift(); }
+  c.last = t; delete c.snooze;
+  if (added) { c.log.push(t); if (c.log.length > 60) c.log.shift(); }
   commit();
-  toast("「" + c.name + "」完了", () => { c.last = prev; if (added) c.log.pop(); });
+  toast("「" + c.name + "」完了", () => { c.last = prev; if (prevSnooze) c.snooze = prevSnooze; if (added) c.log.pop(); });
 }
-function decide(m){
-  const prevLast = m.last, prevTonight = state.tonight;
-  m.last = today();
-  state.tonight = { date: today(), id: m.id };
-  ui.result = null;
+function choreLater(c){
+  const prev = c.snooze;
+  c.snooze = addDays(today(), 2);
   commit();
-  toast("今夜は「" + m.name + "」", () => { m.last = prevLast; state.tonight = prevTonight; });
+  toast("「" + c.name + "」は2日後にまた出すね", () => { if (prev) c.snooze = prev; else delete c.snooze; });
 }
 function spin(){
   if (ui.spinning) return;
-  const names = state.meals.filter(m => ui.filter === "all" || m.kind === ui.filter).map(m => m.name);
-  const picked = pickMeal(ui.filter);
-  if (!picked) { toast("メニューがありません"); return; }
+  const names = pool(ui.slot, ui.genre).map(m => m.name);
+  const picked = pickMeal();
+  if (!picked) { toast("この条件のメニューがありません"); return; }
   ui.spinning = true; ui.result = null; render();
   const big = document.getElementById("rouletteName");
   let n = 0;
@@ -326,70 +762,77 @@ function spin(){
   }, 80);
 }
 
-/* ---------- 入力フォーム（追加・編集） ---------- */
-const dlg = document.getElementById("dlg");
-function closeDlg(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
-function openForm(title, fields, onSave, onDelete){
-  dlg.textContent = "";
-  const inputs = {};
-  const form = h("form", { onsubmit: e => {
-    e.preventDefault();
-    const out = {};
-    for (const f of fields) out[f.key] = inputs[f.key].value.trim();
-    if (!out[fields[0].key]) return;
-    onSave(out); closeDlg(); commit();
-  }}, h("h3", { text: title }));
-  for (const f of fields){
-    let el;
-    if (f.options){
-      el = h("select", null, f.options.map(o => h("option", { value:o[0], selected: o[0] === f.value }, o[1])));
-    } else {
-      el = h("input", { type: f.type || "text", value: f.value == null ? "" : f.value, placeholder: f.hint || "", inputmode: f.type === "number" ? "numeric" : null, min: f.type === "number" ? 1 : null, list: f.list ? "dl-" + f.key : null });
-      if (f.list) form.append(h("datalist", { id: "dl-" + f.key }, f.list.map(v => h("option", { value: v }))));
-    }
-    inputs[f.key] = el;
-    form.append(h("label", null, f.label, el));
-  }
-  form.append(h("div", { class:"dlgbtns" },
-    onDelete ? h("button", { type:"button", class:"btn danger", onclick: () => { onDelete(); closeDlg(); commit(); } }, "削除") : null,
-    h("button", { type:"button", class:"btn", onclick: closeDlg }, "キャンセル"),
-    h("button", { type:"submit", class:"btn pri" }, "保存")
-  ));
-  dlg.append(form);
-  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-}
-function cats(){ return [...new Set(state.items.map(i => i.cat))]; }
+/* ---------- 追加・編集フォーム ---------- */
 function splitIng(s){ return s.split(/[、,，\s]+/).map(x => x.trim()).filter(Boolean); }
-
 function formItem(it){
   openForm(it ? "定番を編集" : "定番を追加",
     [{ key:"name", label:"名前", value: it && it.name, hint:"例：洗濯洗剤" },
-     { key:"cat", label:"分類", value: it ? it.cat : "", hint:"例：キッチン", list: cats() }],
-    v => { if (it) { it.name = v.name; it.cat = v.cat || "その他"; } else state.items.push({ id:uid(), name:v.name, cat:v.cat || "その他", need:false, buys:[] }); },
+     { key:"cat", label:"分類", value: it ? it.cat : "", hint:"例：キッチン", list: CAT_ORDER }],
+    v => { if (it) { it.name = v.name; it.cat = v.cat || "その他"; } else state.items.push({ id: uid(), name: v.name, cat: v.cat || "その他", need: false, buys: [] }); },
     it ? () => { state.items = state.items.filter(x => x !== it); } : null);
 }
-function formChore(c){
+function formChore(c, presetName){
+  const weekly = c ? isWeekly(c) : !!presetName;
   openForm(c ? "家事を編集" : "家事を追加",
-    [{ key:"name", label:"名前", value: c && c.name, hint:"例：窓ふき" },
-     { key:"every", label:"何日ごと", type:"number", value: c ? c.every : 7 }],
-    v => { const ev = Math.max(1, parseInt(v.every, 10) || 7); if (c) { c.name = v.name; c.every = ev; } else state.chores.push({ id:uid(), name:v.name, every:ev, last:null, log:[] }); },
+    [{ key:"name", label:"名前", value: c ? c.name : presetName || "", hint:"例：窓ふき" },
+     { key:"every", label:"何日ごと（曜日を選んだ場合は使いません）", type:"number", value: c && !weekly ? c.every : weekly ? "" : 7 },
+     { key:"days", label:"曜日で決める（ゴミ出しなど）", type:"multi", value: c && c.days || [], options: [1,2,3,4,5,6,0].map(d => [d, DOW[d]]) }],
+    v => {
+      const days = v.days.length ? v.days : null;
+      const ev = days ? null : Math.max(1, parseInt(v.every, 10) || 7);
+      if (c) { c.name = v.name; c.days = days; c.every = ev; }
+      else state.chores.push({ id: uid(), name: v.name, every: ev, days: days, last: null, base: today(), log: [] });
+    },
     c ? () => { state.chores = state.chores.filter(x => x !== c); } : null);
 }
 function formMeal(m){
   openForm(m ? "メニューを編集" : "メニューを追加",
     [{ key:"name", label:"名前", value: m && m.name, hint:"例：回鍋肉" },
-     { key:"kind", label:"種類", value: m ? m.kind : "cook", options:[["cook","自炊"],["out","外食・買ってくる"]] },
-     { key:"ing", label:"使う食材（「、」区切り・省略可）", value: m ? m.ing.join("、") : "", hint:"例：キャベツ、豚肉" }],
-    v => { const ing = splitIng(v.ing); if (m) { m.name = v.name; m.kind = v.kind; m.ing = ing; } else state.meals.push({ id:uid(), name:v.name, kind:v.kind, ing:ing, last:null }); },
-    m ? () => { state.meals = state.meals.filter(x => x !== m); if (state.tonight && state.tonight.id === m.id) state.tonight = null; } : null);
+     { key:"genre", label:"ジャンル", type:"select", value: m ? m.genre : "和", options: GENRES },
+     { key:"slots", label:"いつ食べる", type:"multi", value: m ? m.slots : [ui.slot], options: SLOTS },
+     { key:"ing", label:"使う食材（「、」区切り・省略可）", value: m ? m.ing.join("、") : "", hint:"例：キャベツ、豚バラ肉" },
+     { key:"url", label:"お気に入りレシピのURL（省略可）", type:"url", value: m && m.url || "", hint:"https://…" }],
+    v => {
+      const slots = v.slots.length ? v.slots : ["d"];
+      const url = /^https:\/\//.test(v.url) ? v.url : "";
+      const ing = splitIng(v.ing);
+      if (m) { m.name = v.name; m.genre = v.genre; m.slots = slots; m.ing = ing; m.url = url; }
+      else state.meals.push({ id: uid(), name: v.name, genre: v.genre, slots: slots, ing: ing, url: url, last: null, off: false });
+    },
+    m ? () => { state.meals = state.meals.filter(x => x !== m); } : null);
+}
+function pickChoreCandidates(){
+  const have = new Set(state.chores.map(c => c.name));
+  const rows = CHORE_SRC.filter(c => !have.has(c.name)).map(c => {
+    const el = h("div", { class:"row" },
+      h("div", { class:"grow" }, h("div", { class:"name" }, c.name), h("div", { class:"sub" }, c.wk ? "曜日で決める" : c.every + "日ごと")),
+      h("button", { class:"btn soft", onclick: () => {
+        if (c.wk) { formChore(null, c.name); return; }
+        state.chores.push({ id: uid(), name: c.name, every: c.every, days: null, last: null, base: today(), log: [] });
+        save(); el.remove(); toast("「" + c.name + "」を追加（今日から数えます）");
+        renderKeepDlg();
+      }}, "＋ 追加"));
+    return { el: el, key: norm(c.name) };
+  });
+  openPicker("家事の候補", rows);
+}
+function renderKeepDlg(){ render(); }
+function pickMealFor(date, slot){
+  const cur = logged(date, slot);
+  const list = state.meals.filter(m => !m.off).sort((a,b) => (b.slots.includes(slot) ? 1 : 0) - (a.slots.includes(slot) ? 1 : 0));
+  const rows = list.map(m => ({
+    key: norm(m.name),
+    el: h("div", { class:"row" },
+      h("div", { class:"grow" }, h("div", { class:"name" }, m.name)),
+      h("button", { class:"btn soft", onclick: () => { closeDlg(); setMeal(date, slot, m); } }, "これ"))
+  }));
+  openPicker(md(date) + " の" + SLOT_NAME[slot], rows,
+    cur ? h("button", { class:"btn danger", onclick: () => { closeDlg(); clearMeal(date, slot); } }, "記録を消す") : null);
 }
 
-/* ---------- 共通パーツ ---------- */
-function addRow(placeholder, onAdd){
-  const input = h("input", { type:"text", placeholder: placeholder, enterkeyhint:"done" });
-  const submit = () => { const v = input.value.trim(); if (!v) return; onAdd(v); commit(); };
-  return h("form", { class:"inrow", onsubmit: e => { e.preventDefault(); submit(); } }, input, h("button", { class:"btn pri", type:"submit" }, "追加"));
-}
+/* =====================================================================
+   各画面
+   ===================================================================== */
 function useUpChips(){
   if (!state.useUp.length) return h("div", { class:"empty" }, "いまは特になし");
   return h("div", { class:"chips" }, state.useUp.map(u =>
@@ -397,83 +840,141 @@ function useUpChips(){
       u.name, h("span", { class:"x" }, "×"))));
 }
 function choreRow(c, editing){
-  const r = ratio(c), due = r >= 1;
-  const doneToday = c.last === today();
+  const weekly = isWeekly(c), due = isDue(c), doneToday = c.last === today();
+  const r = weekly ? 0 : ratio(c);
   return h("div", { class:"row" },
     h("div", { class:"grow", onclick: editing ? () => formChore(c) : null },
       h("div", { class:"name" }, c.name),
-      h("div", { class:"sub" + (due ? " warn" : "") }, choreSub(c)),
-      h("div", { class:"bar" + (due ? " due" : "") }, h("i", { style:"width:" + Math.min(100, Math.round(r * 100)) + "%" }))),
-    editing ? h("button", { class:"btn ghost", onclick: () => formChore(c) }, "編集")
-            : h("button", { class:"btn " + (doneToday ? "" : due ? "pri" : "soft"), onclick: () => choreDone(c) }, doneToday ? "✓ 今日" : "やった"));
+      h("div", { class:"sub" + (due ? " warn" : "") }, weekly && due ? "今日の分 ・ " + choreSub(c) : choreSub(c)),
+      weekly ? null : h("div", { class:"bar" + (due ? " due" : "") }, h("i", { style:"width:" + Math.min(100, Math.round(r * 100)) + "%" }))),
+    editing ? h("button", { class:"btn ghost", onclick: () => formChore(c) }, "編集") : [
+      due && !weekly ? h("button", { class:"btn ghost", onclick: () => choreLater(c) }, "あとで") : null,
+      h("button", { class:"btn " + (doneToday ? "" : due ? "pri" : "soft"), onclick: () => choreDone(c) }, doneToday ? "✓ 今日" : "やった")
+    ]);
 }
-function editToggle(key){
-  return h("button", { class:"btn ghost", onclick: () => { ui.edit[key] = !ui.edit[key]; render(); } }, ui.edit[key] ? "完了" : "編集");
+// 決めたメニューの食材を、タップで買い物リストへ
+function ingChips(m){
+  if (!m.ing || !m.ing.length) return null;
+  return h("div", { class:"block" },
+    h("div", { class:"sub", style:"margin-bottom:8px" }, "足りない食材はタップで買い物リストへ"),
+    h("div", { class:"chips" }, m.ing.map(g => {
+      const on = onList(g);
+      return h("button", { class:"chip" + (on ? " on" : ""), onclick: () => {
+        if (on) return;
+        addByName(g); commit(); toast("「" + g + "」を買うものに追加");
+      }}, (on ? "✓ " : "＋ ") + g);
+    })));
 }
 
 /* ---------- 今日 ---------- */
 function viewHome(){
-  const d = new Date();
-  const out = [h("h1", null, "くらしハブ", h("small", null, (d.getMonth()+1) + "月" + d.getDate() + "日（" + "日月火水木金土"[d.getDay()] + "）"))];
+  const out = [title("くらしハブ", jdate(today()))];
   if (!storageOK) out.push(h("div", { class:"card warn" }, "このブラウザではデータを保存できません（プライベートブラウズなど）。閉じると消えます。"));
 
-  // ごはん
-  const tn = state.tonight && state.tonight.date === today() ? state.meals.find(m => m.id === state.tonight.id) : null;
+  const ns = nowSlot();
   out.push(h("div", { class:"card" },
-    h("div", { class:"head" }, h("h2", null, "今夜のごはん"), tn ? h("button", { class:"btn ghost", onclick: () => go("meal") }, "変える") : null),
-    tn ? h("div", { class:"name", style:"font-size:20px" }, tn.name)
-       : h("button", { class:"btn pri big", onclick: () => { go("meal"); spin(); } }, "ルーレットを回す"),
-    state.useUp.length ? h("div", { style:"margin-top:12px" }, h("div", { class:"sub", style:"margin-bottom:6px" }, "早く使い切りたいもの"), useUpChips()) : null));
+    h("div", { class:"head" }, h("h2", null, "今日のごはん")),
+    SLOTS.map(s => {
+      const lg = logged(today(), s[0]);
+      return h("div", { class:"row" },
+        h("span", { class:"slot" + (s[0] === ns ? " now" : "") }, s[1]),
+        h("div", { class:"grow" }, lg ? h("div", { class:"name" }, lg.name) : h("div", { class:"sub" }, "未定")),
+        h("button", { class:"btn " + (lg ? "ghost" : s[0] === ns ? "pri" : "soft"), onclick: () => { ui.slot = s[0]; ui.result = null; go("meal"); } }, lg ? "変える" : "決める"));
+    }),
+    state.useUp.length ? h("div", { class:"block" }, h("div", { class:"sub", style:"margin-bottom:6px" }, "早く使い切りたいもの"), useUpChips()) : null));
 
-  // 買い物
-  const need = state.items.filter(i => i.need).map(i => i.name).concat(state.once.map(o => o.name));
+  const need = needItems().map(i => i.name).concat(state.once.map(o => o.name));
   const soon = state.items.filter(isSoon);
   out.push(h("div", { class:"card" },
     h("div", { class:"head" }, h("h2", null, "買うもの " + (need.length ? need.length + "件" : "")), h("button", { class:"btn ghost", onclick: () => go("shop") }, "リストを開く")),
     need.length ? h("div", { class:"chips" }, need.map(n => h("span", { class:"chip" }, n))) : h("div", { class:"empty" }, "買うものはなし"),
-    soon.length ? h("div", { style:"margin-top:12px" },
+    soon.length ? h("div", { class:"block" },
       h("div", { class:"sub" }, "そろそろ切れそう（購入間隔からの予想）"),
-      soon.map(it => h("div", { class:"row" },
+      soon.map(it => h("div", { class:"row norule" },
         h("div", { class:"grow" }, h("div", { class:"name" }, it.name), h("div", { class:"sub warn" }, cycleText(it))),
         h("button", { class:"btn soft", onclick: () => markLow(it) }, "＋リストへ")))) : null));
 
-  // 家事
   const due = dueChores();
   out.push(h("div", { class:"card" },
     h("div", { class:"head" }, h("h2", null, "そろそろやる家事"), h("button", { class:"btn ghost", onclick: () => go("chore") }, "全部見る")),
-    due.length ? due.slice(0, 5).map(c => choreRow(c, false)) : h("div", { class:"empty" }, "今日やるべき家事はなし"),
-    due.length > 5 ? h("div", { class:"sub" }, "ほか " + (due.length - 5) + "件") : null));
+    due.length ? due.slice(0, 6).map(c => choreRow(c, false)) : h("div", { class:"empty" }, "今日やるべき家事はなし"),
+    due.length > 6 ? h("div", { class:"sub" }, "ほか " + (due.length - 6) + "件") : null));
+
+  const used = Object.keys(state.log).length || state.items.some(i => i.buys.length);
+  if (used && since(state.lastBackup || state.since) >= 30){
+    out.push(h("div", { class:"card" },
+      h("div", { class:"head" }, h("h2", null, "バックアップ")),
+      h("div", { class:"sub" }, state.lastBackup ? "最後のバックアップから" + since(state.lastBackup) + "日たちました。" : "まだ一度もバックアップしていません。"),
+      h("div", { class:"two" }, h("button", { class:"btn", onclick: () => go("conf") }, "設定を開く"))));
+  }
   return out;
 }
 
 /* ---------- 買い物 ---------- */
 function viewShop(){
-  const out = [h("h1", null, "買い物")];
-  const need = state.items.filter(i => i.need);
+  const out = [title("買い物")];
+  const q = h("input", { id:"q", type:"search", placeholder:"探す・追加する（例：たまご）", autocomplete:"off", enterkeyhint:"search" });
+  const box = h("div");
+  const act = fn => { fn(); commit(); const el = document.getElementById("q"); if (el) el.focus(); };
+  const upd = () => {
+    const t = q.value.trim();
+    const rows = [];
+    if (t){
+      const res = searchItems(t);
+      const k = norm(t);
+      for (const r of res){
+        if (r.it){
+          const it = r.it;
+          rows.push(h("div", { class:"row" },
+            h("div", { class:"grow" }, h("div", { class:"name" }, it.name), h("div", { class:"sub" }, "定番 ・ " + it.cat)),
+            it.need ? h("button", { class:"btn", onclick: () => act(() => { it.need = false; }) }, "✓ リスト済")
+                    : h("button", { class:"btn soft", onclick: () => act(() => { it.need = true; toast("「" + it.name + "」を買うものに追加"); }) }, "＋リストへ")));
+        } else {
+          const c = r.c;
+          rows.push(h("div", { class:"row" },
+            h("div", { class:"grow" }, h("div", { class:"name" }, c.name), h("div", { class:"sub" }, "候補 ・ " + c.cat)),
+            h("button", { class:"btn soft", onclick: () => act(() => { addByName(c.name); toast("「" + c.name + "」を買うものに追加（定番にも入れました）"); }) }, "＋リストへ")));
+        }
+      }
+      const exact = res.some(r => norm((r.it || r.c).name) === k) || state.once.some(o => norm(o.name) === k);
+      if (!exact){
+        rows.push(h("div", { class:"row" },
+          h("div", { class:"grow" }, h("div", { class:"name" }, "「" + t + "」を追加"), h("div", { class:"sub" }, res.length ? "上にないとき" : "見つからなかったので新しく追加")),
+          h("button", { class:"btn soft", onclick: () => act(() => { state.once.push({ id: uid(), name: t }); toast("「" + t + "」を今回だけ追加"); }) }, "今回だけ"),
+          h("button", { class:"btn soft", onclick: () => act(() => { state.items.push({ id: uid(), name: t, cat: "その他", need: true, buys: [] }); toast("「" + t + "」を定番に追加"); }) }, "定番に")));
+      }
+    }
+    box.replaceChildren(...rows);
+  };
+  q.addEventListener("input", upd);
+  out.push(h("div", { class:"card" }, q, box));
+
+  const need = needItems();
   out.push(h("div", { class:"card" },
-    h("div", { class:"head" }, h("h2", null, "買うもの")),
-    need.length + state.once.length === 0 ? h("div", { class:"empty" }, "買うものはなし。下の定番で「残り少ない」を押すとここに入るよ。") : null,
+    h("div", { class:"head" }, h("h2", null, "買うもの" + (need.length + state.once.length ? " " + (need.length + state.once.length) + "件" : "")),
+      need.length + state.once.length ? h("button", { class:"btn ghost", onclick: shareList }, "共有・コピー") : null),
+    need.length + state.once.length === 0 ? h("div", { class:"empty" }, "買うものはなし。上の検索か、下の定番の「残り少ない」から追加してね。") : null,
     need.map(it => h("div", { class:"row" },
       h("button", { class:"check", "aria-label": it.name + " を購入済みにする", onclick: () => bought(it) }),
       h("div", { class:"grow", onclick: () => bought(it) }, h("div", { class:"name" }, it.name), h("div", { class:"sub" }, it.cat)))),
     state.once.map(o => h("div", { class:"row" },
       h("button", { class:"check", "aria-label": o.name + " を購入済みにする", onclick: () => boughtOnce(o) }),
-      h("div", { class:"grow", onclick: () => boughtOnce(o) }, h("div", { class:"name" }, o.name), h("div", { class:"sub" }, "今回だけ")))),
-    addRow("今回だけ買うもの（例：鶏むね肉）", v => { state.once.push({ id:uid(), name:v }); })));
+      h("div", { class:"grow", onclick: () => boughtOnce(o) }, h("div", { class:"name" }, o.name), h("div", { class:"sub" }, "今回だけ"))))));
 
-  out.push(h("div", { class:"sec" }, h("h2", null, "定番"), editToggle("shop")));
+  out.push(h("div", { class:"sec" }, h("h2", null, "定番 " + state.items.length + "品"), editToggle("shop")));
   const ed = ui.edit.shop;
-  for (const cat of cats()){
-    out.push(h("div", { class:"card" },
-      h("div", { class:"head" }, h("h2", null, cat)),
-      state.items.filter(i => i.cat === cat).map(it => {
+  for (const cat of catsSorted()){
+    const items = state.items.filter(i => i.cat === cat);
+    out.push(h("details", { class:"card", open: !ui.closed[cat], ontoggle: e => { ui.closed[cat] = !e.target.open; } },
+      h("summary", null, h("h2", null, cat + " " + items.length)),
+      items.map(it => {
         const soon = isSoon(it);
         return h("div", { class:"row" },
           h("div", { class:"grow", onclick: ed ? () => formItem(it) : null },
             h("div", { class:"name" }, it.name),
             h("div", { class:"sub" + (soon ? " warn" : "") }, cycleText(it))),
           ed ? h("button", { class:"btn ghost", onclick: () => formItem(it) }, "編集")
-             : it.need ? h("button", { class:"btn", onclick: () => unmark(it) }, "✓ リスト済")
+             : it.need ? h("button", { class:"btn", onclick: () => { it.need = false; commit(); } }, "✓ リスト済")
                        : h("button", { class:"btn soft", onclick: () => markLow(it) }, "残り少ない"));
       })));
   }
@@ -483,77 +984,190 @@ function viewShop(){
 
 /* ---------- ごはん ---------- */
 function viewMeal(){
-  const out = [h("h1", null, "ごはん")];
+  const slot = ui.slot;
+  const out = [title("ごはん")];
+  const lg = logged(today(), slot);
+  const cur = lg ? (state.meals.find(m => m.id === lg.id) || { name: lg.name, ing: [], genre: "外" }) : null;
   const res = ui.result ? state.meals.find(m => m.id === ui.result) : null;
-  const tn = state.tonight && state.tonight.date === today() ? state.meals.find(m => m.id === state.tonight.id) : null;
+  const shown = res || cur;
   const why = res ? matches(res) : [];
+  const p = pool(slot, ui.genre);
+
   out.push(h("div", { class:"card" },
-    h("div", { class:"chips" }, [["all","全部"],["cook","自炊"],["out","外食・買う"]].map(f =>
-      h("button", { class:"chip" + (ui.filter === f[0] ? " on" : ""), onclick: () => { ui.filter = f[0]; ui.result = null; render(); } }, f[1]))),
+    h("div", { class:"seg" }, SLOTS.map(s => h("button", { class: s[0] === slot ? "on" : "", onclick: () => { ui.slot = s[0]; ui.result = null; render(); } }, s[1]))),
+    h("div", { class:"chips scroll" }, [["all","全部"]].concat(GENRES.filter(g => g[0] !== "他")).map(g =>
+      h("button", { class:"chip" + (ui.genre === g[0] ? " on" : ""), onclick: () => { ui.genre = g[0]; ui.result = null; render(); } }, g[1]))),
     h("div", { class:"result" },
-      h("div", { class:"big", id:"rouletteName" }, res ? res.name : ui.spinning ? "…" : tn ? "今夜は「" + tn.name + "」" : "何にする？"),
+      h("div", { class:"pre" }, res ? "これはどう？" : cur ? "今日の" + SLOT_NAME[slot] : ""),
+      h("div", { class:"big", id:"rouletteName" }, res ? res.name : ui.spinning ? "…" : cur ? cur.name : "何にする？"),
       h("div", { class:"why" }, why.length ? why.join("・") + " を使える" : "")),
-    res ? h("div", { class:"two" },
-            h("button", { class:"btn", onclick: spin }, "もう一回"),
-            h("button", { class:"btn pri", onclick: () => decide(res) }, "これにする"))
-        : h("button", { class:"btn pri big", disabled: ui.spinning, onclick: spin }, tn ? "回し直す" : "ルーレットを回す"),
-    h("div", { class:"note" }, "直近2日に食べたものは出にくく、使い切りたい食材を使うメニューは出やすくしてあるよ。")));
+    res ? [
+      h("div", { class:"two" },
+        h("button", { class:"btn", onclick: spin }, "もう一回"),
+        h("button", { class:"btn pri", onclick: () => setMeal(today(), slot, res) }, "これにする")),
+      h("div", { style:"text-align:center;margin-top:6px" },
+        h("button", { class:"btn ghost", onclick: () => { res.off = true; ui.result = null; commit(); toast("「" + res.name + "」は今後出しません", () => { res.off = false; }); } }, "今後出さない"))
+    ] : h("button", { class:"btn pri big", disabled: ui.spinning, onclick: spin }, cur ? "回し直す" : "ルーレットを回す（" + p.length + "品）"),
+    shown && shown.genre !== "外" ? h("div", { class:"block" },
+      h("div", { class:"sub", style:"margin-bottom:8px" }, "レシピを探す" + (res && res.ing.length ? " ・ 食材：" + res.ing.join("、") : "")),
+      recipeLinks(shown)) : null,
+    cur && !res ? ingChips(cur) : null));
 
   out.push(h("div", { class:"card" },
     h("div", { class:"head" }, h("h2", null, "早く使い切りたいもの")),
     useUpChips(),
-    addRow("例：白菜", v => { state.useUp.push({ id:uid(), name:v, added:today() }); })));
+    addRow("例：白菜", v => { state.useUp.push({ id: uid(), name: v, added: today() }); }),
+    h("div", { class:"note" }, "入れておくと、その食材を使うメニューが出やすくなるよ。直近2日に食べたものは出にくくしてある。")));
 
-  out.push(h("div", { class:"sec" }, h("h2", null, "定番メニュー"), editToggle("meal")));
   const ed = ui.edit.meal;
-  out.push(h("div", { class:"card" }, state.meals.length ? state.meals.map(m =>
-    h("div", { class:"row" },
-      h("div", { class:"grow", onclick: ed ? () => formMeal(m) : null },
-        h("div", { class:"name" }, m.name),
-        h("div", { class:"sub" }, [m.kind === "out" ? "外食・買う" : m.ing.join("、"), m.last ? "前回 " + ago(m.last) : ""].filter(Boolean).join(" ・ "))),
-      ed ? h("button", { class:"btn ghost", onclick: () => formMeal(m) }, "編集")
-         : h("button", { class:"btn soft", onclick: () => decide(m) }, "今夜これ"))) : h("div", { class:"empty" }, "メニューがありません")));
+  const gname = ui.genre === "all" ? "" : "・" + GENRES.find(g => g[0] === ui.genre)[1];
+  out.push(h("div", { class:"sec" }, h("h2", null, SLOTS.find(s => s[0] === slot)[1] + gname + "のメニュー " + p.length + "品"), editToggle("meal")));
+  const rows = p.map(m => ({ key: norm(m.name), el: h("div", { class:"row" },
+    h("div", { class:"grow", onclick: ed ? () => formMeal(m) : null },
+      h("div", { class:"name" }, m.name),
+      h("div", { class:"sub" }, [m.ing.join("、"), m.last ? "前回 " + ago(m.last) : ""].filter(Boolean).join(" ・ "))),
+    ed ? h("button", { class:"btn ghost", onclick: () => formMeal(m) }, "編集")
+       : h("button", { class:"btn soft", onclick: () => setMeal(today(), slot, m) }, "これ")) }));
+  const f = h("input", { type:"search", placeholder:"メニューを絞り込み", autocomplete:"off", oninput: () => {
+    const k = norm(f.value); rows.forEach(r => { r.el.hidden = !!k && !r.key.includes(k); });
+  }});
+  out.push(h("div", { class:"card" }, f, h("div", { style:"margin-top:6px" }, rows.length ? rows.map(r => r.el) : h("div", { class:"empty" }, "この条件のメニューはありません"))));
   if (ed) out.push(h("button", { class:"btn pri big", onclick: () => formMeal(null) }, "＋ メニューを追加"));
+
+  const off = state.meals.filter(m => m.off);
+  if (off.length){
+    out.push(h("details", { class:"card", style:"margin-top:12px" },
+      h("summary", null, h("h2", null, "出さないメニュー " + off.length)),
+      off.map(m => h("div", { class:"row" },
+        h("div", { class:"grow" }, h("div", { class:"name" }, m.name)),
+        h("button", { class:"btn", onclick: () => { m.off = false; commit(); } }, "戻す")))));
+  }
   return out;
 }
 
 /* ---------- 家事 ---------- */
 function viewChore(){
   const ed = ui.edit.chore;
-  const list = state.chores.slice().sort((a,b) => ratio(b) - ratio(a));
-  const out = [h("h1", null, "家事"), h("div", { class:"sec", style:"margin-top:0" }, h("h2", null, "やる時期が近い順"), editToggle("chore"))];
+  const list = state.chores.slice().sort((a,b) => sortKey(b) - sortKey(a));
+  const out = [title("家事"), h("div", { class:"sec", style:"margin-top:0" }, h("h2", null, "やる時期が近い順"), editToggle("chore"))];
   out.push(h("div", { class:"card" }, list.length ? list.map(c => choreRow(c, ed)) : h("div", { class:"empty" }, "家事がありません")));
-  if (ed) out.push(h("button", { class:"btn pri big", onclick: () => formChore(null) }, "＋ 家事を追加"));
+  out.push(h("div", { class:"two", style:"margin-top:0" },
+    h("button", { class:"btn soft", onclick: pickChoreCandidates }, "候補から選ぶ"),
+    h("button", { class:"btn soft", onclick: () => formChore(null) }, "＋ 自分で追加")));
+  out.push(h("div", { class:"note" }, "ゴミ出しは「候補から選ぶ」で曜日を決めると、当日ここと「今日」に出るよ。"));
+  return out;
+}
+
+/* ---------- カレンダー ---------- */
+function dayIndex(){
+  const idx = {};
+  const add = (d, k, name) => { ((idx[d] = idx[d] || {})[k] = idx[d][k] || []).push(name); };
+  const t = today();
+  for (const c of state.chores){
+    c.log.forEach(d => add(d, "done", c.name));
+    if (!isWeekly(c)) add(dueDate(c), "due", c.name);
+  }
+  for (const it of state.items){
+    it.buys.forEach(d => add(d, "buys", it.name));
+    const cy = cycle(it);
+    if (cy && cy.n >= 2 && !it.need){
+      let d = addDays(it.buys[it.buys.length-1], Math.round(cy.avg));
+      if (d < t) d = t;
+      add(d, "predict", it.name);
+    }
+  }
+  state.bought.forEach(b => add(b.date, "buys", b.name));
+  return idx;
+}
+function weeklyOn(d){
+  const t = today();
+  if (d < t) return [];
+  const w = parse(d).getDay();
+  return state.chores.filter(c => isWeekly(c) && c.days.includes(w) && !(d === t && c.last === t)).map(c => c.name);
+}
+function viewCal(){
+  const y = ui.month[0], m = ui.month[1], t = today();
+  const idx = dayIndex();
+  const first = new Date(y, m, 1), n = new Date(y, m + 1, 0).getDate();
+  const move = k => { const d = new Date(y, m + k, 1); ui.month = [d.getFullYear(), d.getMonth()]; render(); };
+  const cells = [].concat(DOW.split("").map(w => h("div", { class:"dow" }, w)));
+  for (let i = 0; i < first.getDay(); i++) cells.push(h("div"));
+  for (let d = 1; d <= n; d++){
+    const ds = fmt(new Date(y, m, d));
+    const info = idx[ds] || {};
+    const fut = ds > t;
+    const hasMeal = !!state.log[ds];
+    const hasChore = (info.done && info.done.length) || (info.due && info.due.length) || weeklyOn(ds).length;
+    const hasBuy = (info.buys && info.buys.length) || (info.predict && info.predict.length);
+    cells.push(h("button", { class:"cell" + (ds === t ? " today" : "") + (ds === ui.day ? " sel" : "") + (ds < t ? " past" : ""), onclick: () => { ui.day = ds; render(); } },
+      d,
+      h("div", { class:"dots" },
+        hasMeal ? h("i", { class:"d-meal" + (fut ? " fut" : "") }) : null,
+        hasChore ? h("i", { class:"d-chore" + (fut || !(info.done && info.done.length) ? " fut" : "") }) : null,
+        hasBuy ? h("i", { class:"d-buy" + (fut || !(info.buys && info.buys.length) ? " fut" : "") }) : null)));
+  }
+  const out = [title("カレンダー")];
+  out.push(h("div", { class:"card" },
+    h("div", { class:"head" },
+      h("button", { class:"btn ghost", "aria-label":"前の月", onclick: () => move(-1) }, "‹ 前"),
+      h("button", { class:"name", onclick: () => { const d = new Date(); ui.month = [d.getFullYear(), d.getMonth()]; ui.day = t; render(); } }, y + "年" + (m + 1) + "月"),
+      h("button", { class:"btn ghost", "aria-label":"次の月", onclick: () => move(1) }, "次 ›")),
+    h("div", { class:"cal" }, cells),
+    h("div", { class:"legend" },
+      h("span", null, h("i", { class:"d-meal" }), "ごはん"), h("span", null, h("i", { class:"d-chore" }), "家事"), h("span", null, h("i", { class:"d-buy" }), "買い物"),
+      h("span", null, "薄い色＝予定"))));
+
+  const ds = ui.day;
+  if (ds){
+    const info = idx[ds] || {};
+    const wk = weeklyOn(ds);
+    const line = (label, arr, cls) => arr && arr.length ? h("div", { class:"row norule", style:"padding:4px 0;align-items:flex-start" },
+      h("div", { class:"sub" + (cls || ""), style:"flex:none;width:76px;padding-top:2px" }, label), h("div", { class:"grow" }, arr.join("、"))) : null;
+    const choreLines = [line("やった", info.done), line(ds === t ? "やりどき" : "予定", (info.due || []).concat(wk), " warn")].filter(Boolean);
+    const buyLines = [line("買った", info.buys), line("買い時予想", info.predict, " warn")].filter(Boolean);
+    out.push(h("div", { class:"card" },
+      h("div", { class:"head" }, h("h2", null, jdate(ds) + (ds === t ? " 今日" : ""))),
+      SLOTS.map(s => {
+        const lg = logged(ds, s[0]);
+        return h("div", { class:"row" },
+          h("span", { class:"slot" }, s[1]),
+          h("div", { class:"grow" }, lg ? h("div", { class:"name" }, lg.name) : h("div", { class:"sub" }, ds < t ? "記録なし" : "未定")),
+          h("button", { class:"btn ghost", onclick: () => pickMealFor(ds, s[0]) }, lg ? "変える" : ds < t ? "記録する" : "決める"));
+      }),
+      h("div", { class:"block" }, h("h2", { style:"margin-bottom:6px" }, "家事"), choreLines.length ? choreLines : h("div", { class:"empty" }, "なし")),
+      h("div", { class:"block" }, h("h2", { style:"margin-bottom:6px" }, "買い物"), buyLines.length ? buyLines : h("div", { class:"empty" }, "なし"))));
+  }
   return out;
 }
 
 /* ---------- 設定 ---------- */
 function viewConf(){
   const ta = h("textarea", { placeholder:"書き出したデータをここに貼り付け" });
+  const stamp = h("div", { class:"note" });
+  const showStamp = () => { stamp.textContent = "最後のバックアップ：" + (state.lastBackup ? ago(state.lastBackup) + "（" + md(state.lastBackup) + "）" : "まだなし"); };
+  showStamp();
+  const exportText = pretty => { state.lastBackup = today(); save(); showStamp(); return JSON.stringify(state, null, pretty ? 2 : 0); };
   const file = h("input", { type:"file", accept:".json,application/json", style:"display:none", onchange: e => {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader(); r.onload = () => importData(String(r.result)); r.readAsText(f);
   }});
   function importData(text){
     let next;
-    try { next = normalize(JSON.parse(text)); } catch (e) { toast("読み込めませんでした（形式が違います）"); return; }
+    try { next = upgrade(JSON.parse(text)); } catch (e) { toast("読み込めませんでした（形式が違います）"); return; }
     if (!confirm("いまのデータを、読み込んだデータで置き換えます。よろしいですか？")) return;
     state = next; commit(); toast("読み込みました");
   }
   return [
-    h("h1", null, "設定"),
+    title("設定"),
     h("div", { class:"card" },
       h("div", { class:"head" }, h("h2", null, "バックアップ（書き出し）")),
       h("div", { class:"two", style:"margin-top:0" },
+        h("button", { class:"btn", onclick: () => { const text = exportText(false); copyText(text, "コピーしました。メモなどに貼って保管してね", () => { ta.value = text; toast("下の欄に表示しました。全選択してコピーしてね"); }); } }, "コピー"),
         h("button", { class:"btn", onclick: () => {
-          const text = JSON.stringify(state);
-          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast("コピーしました。メモなどに貼って保管してね"), () => { ta.value = text; toast("下の欄に表示しました。全選択してコピーしてね"); });
-          else { ta.value = text; toast("下の欄に表示しました。全選択してコピーしてね"); }
-        }}, "コピー"),
-        h("button", { class:"btn", onclick: () => {
-          const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type:"application/json" })), download:"kurashi-hub-" + today() + ".json" });
+          const a = h("a", { href: URL.createObjectURL(new Blob([exportText(true)], { type:"application/json" })), download:"kurashi-hub-" + today() + ".json" });
           document.body.append(a); a.click(); a.remove();
         }}, "ファイル保存")),
+      stamp,
       h("div", { class:"note" }, "データはこの端末のブラウザ内だけに保存されています。機種変更の前や、たまのバックアップに。")),
     h("div", { class:"card" },
       h("div", { class:"head" }, h("h2", null, "復元（読み込み）")),
@@ -562,8 +1176,10 @@ function viewConf(){
         h("button", { class:"btn", onclick: () => { if (ta.value.trim()) importData(ta.value); else toast("データを貼り付けてね"); } }, "貼り付けから読み込む"),
         h("button", { class:"btn", onclick: () => file.click() }, "ファイルから"), file)),
     h("div", { class:"card" },
-      h("div", { class:"head" }, h("h2", null, "買い時の予想について")),
-      h("div", { class:"sub" }, "買い物リストでチェックした日を購入日として記録し、直近の購入間隔の平均から次の買い時を出しています。同じ品を3回買うまでは「参考」表示で、ホームの「そろそろ切れそう」には出ません。まとめ買いや使う量の変化があるとずれます。")),
+      h("div", { class:"head" }, h("h2", null, "しくみのメモ")),
+      h("div", { class:"sub" }, "買い時の予想：買い物リストでチェックした日を購入日として記録し、直近の購入間隔の平均から出しています。同じ品を3回買うまでは「参考」表示です。まとめ買いや使う量の変化があるとずれます。"),
+      h("div", { class:"sub", style:"margin-top:8px" }, "家事：追加した日（または最後にやった日）から数えます。「あとで」は2日後にもう一度出します。"),
+      h("div", { class:"sub", style:"margin-top:8px" }, "レシピ：Google・YouTubeの検索ページを開くだけで、このアプリから外部にデータは送りません。")),
     h("div", { class:"card" },
       h("div", { class:"head" }, h("h2", null, "初期化")),
       h("button", { class:"btn danger", onclick: () => { if (confirm("すべてのデータを消して初期状態に戻します。よろしいですか？")) { state = preset(); commit(); toast("初期化しました"); } } }, "すべて消して最初から"))
@@ -571,8 +1187,9 @@ function viewConf(){
 }
 
 /* ---------- 描画 ---------- */
-const VIEWS = { home:viewHome, shop:viewShop, meal:viewMeal, chore:viewChore, conf:viewConf };
+const VIEWS = { home:viewHome, shop:viewShop, meal:viewMeal, chore:viewChore, cal:viewCal, conf:viewConf };
 function render(){
+  ui.drawn = today();
   app.replaceChildren(...VIEWS[ui.tab]().filter(Boolean));
   const nNeed = state.items.filter(i => i.need).length + state.once.length;
   const nDue = dueChores().length;
@@ -585,7 +1202,10 @@ function render(){
 
 load();
 render();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+// 日付が変わってから開き直したときだけ描き直す（入力中の文字を消さないため）
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && ui.drawn !== today()) { ui.slot = nowSlot(); ui.day = today(); render(); }
+});
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
